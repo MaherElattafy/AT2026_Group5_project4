@@ -41,12 +41,12 @@ private:
     ) {
            if (node->isEndOfWord) {
         results.push_back(currentWord);
-      }
+      
     }
 
     // Visit all 26 possible children
     for (int i = 0; i < 26; i++) {
-
+    
         // Check if a child exists
         if (node->children[i] != nullptr) {
 
@@ -59,6 +59,7 @@ private:
         }
 
     }
+ }
     
     // Helper function to delete all nodes recursively
     // Input: current node
