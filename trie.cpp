@@ -80,8 +80,19 @@ private:
     // Output: number of complete words below this node
     // Purpose: Count all words starting from this node
     int countWordsFromNode(TrieNode* node) {
-        // TODO: Implement this function
-        return 0;
+        if (node == nullptr) {
+            return 0;
+        }
+        
+        // Count this node if it completes a word
+        int count = node->isEndOfWord ? 1 : 0;
+        
+        // Add the words found below each child
+        for (int i = 0; i < 26; i++) {
+            count += countWordsFromNode(node->children[i]);
+        }
+        
+        return count;
     }
     
     // Helper function to remove a word recursively
@@ -258,8 +269,7 @@ public:
     // Output: number of words
     // Purpose: Return how many unique complete words exist in the Trie
     int countWords() {
-        // TODO: Implement this function
-        return 0;
+        return wordCount;
     }
     
     // Count how many words start with a given prefix
@@ -267,8 +277,22 @@ public:
     // Output: number of words
     // Purpose: Count all complete words that begin with the prefix
     int countWordsWithPrefix(string prefix) {
-        // TODO: Implement this function
-        return 0;
+        TrieNode* current = root;
+        
+        // Walk down to the node where the prefix ends
+        for (char ch : prefix) {
+            int index = ch - 'a';
+            
+            // Invalid character or prefix doesn't exist
+            if (index < 0 || index >= 26 ||
+                current->children[index] == nullptr) {
+                return 0;
+            }
+            
+            current = current->children[index];
+        }
+        
+        return countWordsFromNode(current);
     }
     
     // Get all words stored in the Trie
@@ -298,8 +322,23 @@ public:
     // Input: "appreciate"
     // Output: "app"
     string longestPrefixOf(string word) {
-        // TODO: Implement this function
-        return "";
+        TrieNode* current = root;
+        string prefix = "";
+        
+        // Follow the word's letters for as long as a path exists
+        for (char ch : word) {
+            int index = ch - 'a';
+            
+            if (index < 0 || index >= 26 ||
+                current->children[index] == nullptr) {
+                break;
+            }
+            
+            prefix += ch;
+            current = current->children[index];
+        }
+        
+        return prefix;
     }
     
     // Check whether the Trie contains any words
@@ -307,8 +346,7 @@ public:
     // Output: true if empty, false otherwise
     // Purpose: Check if the Trie has no stored words
     bool isEmpty() {
-        // TODO: Implement this function
-        return true; // placeholder
+        return wordCount == 0;
     }
     
     // Remove all words from the Trie
