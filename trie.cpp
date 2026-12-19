@@ -47,7 +47,15 @@ private:
     // Output: none
     // Purpose: Free all dynamically allocated Trie nodes
     void deleteNodes(TrieNode* node) {
-        // TODO: Implement this function
+        if(node== nullptr){
+            return;
+        }
+        for(int i=0;i< 26; i++){
+            if(node->children[i] !=nullptr){
+                deleteNodes(node->children[i]);
+            }
+        }
+        delete node;
     }
     
     // Helper function to count words from a specific node
@@ -75,7 +83,42 @@ private:
         string word,
         int index
     ) {
-        // TODO: Implement this function
+       if(node== nullptr){
+        return false;
+       }
+       if(index== (int)word.length()){
+        if(!node->isEndOfWord){
+            return false;
+        }
+        node->isEndOfWord= false;
+        wordCount--;
+
+        for(int i=0; i< 26; i++){
+            if(node->children[i] !=nullptr){
+                return false;
+            }
+        }
+        return true;
+       }
+       int charIdx= word[index]- 'a';
+       if(node->children[charIdx]== nullptr){
+        return false;
+       }
+       bool del= removeHelper(node->children[charIdx],word, index+ 1);
+       if(del){
+        delete node->children[charIdx];
+        node->children[charIdx]= nullptr;
+
+        if(node->isEndOfWord){
+            return false;
+        }
+        for(int i=0; i<26; i++){
+            if(node->children[i] !=nullptr){
+                return false;
+            }
+        }
+        return true;
+       }
         return false;
     }
 
@@ -91,7 +134,7 @@ public:
     // Destructor
     // Purpose: Free all dynamically allocated memory
     ~Trie() {
-        // TODO: Implement this function
+       deleteNodes(root);
     }
     
     // Insert a word into the Trie
@@ -143,7 +186,7 @@ public:
     // Remove: "apple"
     // "app" should still exist
     void remove(string word) {
-        // TODO: Implement this function
+        removeHelper(root, word, 0);
     }
     
     // Count the total number of words in the Trie
@@ -206,7 +249,9 @@ public:
     // Output: none
     // Purpose: Completely clear the Trie
     void clear() {
-        // TODO: Implement this function
+        deleteNodes(root);
+        root= new TrieNode();
+        wordCount= 0;
     }
     
     // Get autocomplete suggestions with a maximum limit
