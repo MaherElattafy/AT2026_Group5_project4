@@ -41,6 +41,7 @@ private:
     ) {
            if (node->isEndOfWord) {
         results.push_back(currentWord);
+      }
     }
 
     // Visit all 26 possible children
@@ -231,6 +232,7 @@ public:
     // Purpose: Find all complete words that begin with the given prefix
     vector<string> autocomplete(string prefix) {
         vector<string> suggestions;
+        TrieNode* current = root;
         
         for (char ch : prefix) {
 
@@ -306,9 +308,7 @@ public:
 
     return words;
 }
-        
-        return words;
-    }
+
     
     // Find the longest prefix of a given word that exists in the Trie
     // Input: word
@@ -374,6 +374,7 @@ public:
     // application
     vector<string> autocomplete(string prefix, int limit) {
         vector<string> suggestions;
+       
         
         // TODO: Implement this function
         
