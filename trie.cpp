@@ -85,7 +85,8 @@ public:
     // Output: none
     // Purpose: Initialize the Trie with a root node
     Trie() {
-        // TODO: Implement this function
+        root = new TrieNode();
+        wordCount = 0;
     }
     
     // Destructor
@@ -99,7 +100,21 @@ public:
     // Output: none
     // Purpose: Add a word to the Trie by creating nodes for each character
     void insert(string word) {
-        // TODO: Implement this function
+        TrieNode* current = root;
+        for (int i = 0; i < word.size(); i++)
+        {
+           int index = word[i] - 'a';
+            if( current->children[index] == nullptr)
+            {
+                current->children[index] = new TrieNode();
+            }
+            current = current->children[index];
+        }
+        if( !current->isEndOfWord)
+        {
+            wordCount++;
+        }
+        current->isEndOfWord = true;
     }
     
     // Search for a word in the Trie
@@ -107,8 +122,17 @@ public:
     // Output: boolean indicating if the word exists
     // Purpose: Check if the complete word exists in the Trie
     bool search(string word) {
-        // TODO: Implement this function
-        return false; // placeholder
+        TrieNode* current = root;
+        for (int i = 0; i < word.size(); i++)
+        {
+            int index = word[i] - 'a';
+            if (current->children[index] == nullptr)
+            {
+                return false;
+            }
+            current = current->children[index];
+        }
+        return current->isEndOfWord;
     }
     
     // Check if any word starts with the given prefix
@@ -117,8 +141,17 @@ public:
     // Purpose: Verify if the prefix exists in the Trie
     //          (doesn't need to be a complete word)
     bool startsWith(string prefix) {
-        // TODO: Implement this function
-        return false; // placeholder
+        TrieNode* current = root;
+        for (int i = 0; i < prefix.size(); i++)
+        {
+            int index = prefix[i] - 'a';
+            if( current->children[index] == nullptr)
+            {
+                return false;
+            }
+            current = current->children[index];
+        }
+        return true; 
     }
     
     // Get all words that start with the given prefix
