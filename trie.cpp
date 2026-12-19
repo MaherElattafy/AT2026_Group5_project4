@@ -39,7 +39,24 @@ private:
         string currentWord,
         vector<string>& results
     ) {
-        // TODO: Implement this function
+           if (node->isEndOfWord) {
+        results.push_back(currentWord);
+    }
+
+    // Visit all 26 possible children
+    for (int i = 0; i < 26; i++) {
+
+        // Check if a child exists
+        if (node->children[i] != nullptr) {
+
+            // Recursively explore that child
+            findAllWords(
+                node->children[i],
+                currentWord + char('a' + i),
+                results
+            );
+        }
+
     }
     
     // Helper function to delete all nodes recursively
@@ -128,10 +145,24 @@ public:
     vector<string> autocomplete(string prefix) {
         vector<string> suggestions;
         
-        // TODO: Implement this function
-        
-        return suggestions;
+        for (char ch : prefix) {
+
+        int index = ch - 'a';
+
+        // Prefix doesn't exist
+        if (index < 0 || index >= 26 ||
+            current->children[index] == nullptr) {
+            return suggestions;
+        }
+
+        current = current->children[index];
     }
+
+   
+    findAllWords(current, prefix, suggestions);
+
+    return suggestions;
+}
     
     // Remove a word from the Trie
     // Input: word to remove
@@ -171,7 +202,10 @@ public:
     vector<string> getAllWords() {
         vector<string> words;
         
-        // TODO: Implement this function
+      findAllWords(root, "", words);
+
+    return words;
+}
         
         return words;
     }
